@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Fruit Enzyme - Portal informasi kesehatan tradisional berbasis enzim buah alami.">
+    <title>Fruit Enzyme | Sri Mulyani Budhi</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Animate On Scroll Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        medical: {
+                            50: '#f0fdf4', 100: '#dcfce7', 200: '#bbf7d0', 300: '#86efac',
+                            400: '#4ade80', 500: '#22c55e', 600: '#16a34a', 700: '#15803d',
+                            800: '#166534', 900: '#14532d', 950: '#052e16',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        
+        /* Smooth transition */
+        body, header, section, div, article {
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        /* Glassmorphism Effect */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .dark .glass-card {
+            background: rgba(31, 41, 55, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Hero Gradient Mesh */
+        .hero-mesh {
+            background: radial-gradient(circle at 20% 30%, rgba(22, 163, 74, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 70%, rgba(5, 46, 22, 0.2) 0%, transparent 50%);
+        }
+
+        /* Mobile Menu Animation */
+        #mobile-menu {
+            transition: transform 0.3s ease-in-out;
+            transform: translateX(100%);
+        }
+        #mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        .benefit-card:hover .benefit-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+    </style>
+</head>
+<body class="bg-medical-50 text-gray-800 antialiased flex flex-col min-h-screen dark:bg-gray-900 dark:text-gray-100 overflow-x-hidden">
+
+    <!-- Header / Navbar -->
+    <header class="fixed w-full bg-white/80 backdrop-blur-lg shadow-sm z-50 dark:bg-gray-900/80 dark:border-b dark:border-gray-800" id="navbar">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <svg class="h-8 w-8 text-medical-600 dark:text-medical-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                    </svg>
+                    <span class="font-bold text-xl md:text-2xl text-medical-800 tracking-tight dark:text-medical-400">Fruit Enzyme</span>
+                </div>
+
+                <!-- Desktop Nav -->
+                <div class="hidden lg:flex items-center space-x-6">
+                    <nav class="flex space-x-6">
+                        <a href="#beranda" data-i18n="nav-home" class="text-gray-600 hover:text-medical-600 font-medium dark:text-gray-300 dark:hover:text-medical-400 transition-colors">Beranda</a>
+                        <a href="#profil" data-i18n="nav-profile" class="text-gray-600 hover:text-medical-600 font-medium dark:text-gray-300 dark:hover:text-medical-400 transition-colors">Profil</a>
+                        <a href="#manfaat" data-i18n="nav-benefits" class="text-gray-600 hover:text-medical-600 font-medium dark:text-gray-300 dark:hover:text-medical-400 transition-colors">Manfaat</a>
+                        
+                        <!-- Language Selector (Before Contact) -->
+                        <div class="relative group py-2">
+                            <button class="flex items-center gap-2 text-gray-600 hover:text-medical-600 font-medium dark:text-gray-300 dark:hover:text-medical-400">
+                                <span id="current-flag" class="text-xl">🇮🇩</span>
+                                <span id="current-lang-name" class="uppercase text-sm">ID</span>
+                                <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="absolute right-0 top-full pt-2 hidden group-hover:block w-44 bg-white dark:bg-gray-800 rounded-xl shadow-xl border border-gray-100 dark:border-gray-700 overflow-hidden">
+                                <button onclick="changeLanguage('id')" class="w-full text-left px-4 py-2 text-sm hover:bg-medical-50 dark:hover:bg-gray-700 flex items-center gap-2">🇮🇩 Indonesia</button>
+                                <button onclick="changeLanguage('en')" class="w-full text-left px-4 py-2 text-sm hover:bg-medical-50 dark:hover:bg-gray-700 flex items-center gap-2">🇺🇸 English</button>
+                                <button onclick="changeLanguage('de')" class="w-full text-left px-4 py-2 text-sm hover:bg-medical-50 dark:hover:bg-gray-700 flex items-center gap-2">🇩🇪 German</button>
+                                <button onclick="changeLanguage('es')" class="w-full text-left px-4 py-2 text-sm hover:bg-medical-50 dark:hover:bg-gray-700 flex items-center gap-2">es Spanyol</button>
+                                <button onclick="changeLanguage('fr')" class="w-full text-left px-4 py-2 text-sm hover:bg-medical-50 dark:hover:bg-gray-700 flex items-center gap-2">🇫🇷 Prancis</button>
+                                <button onclick="changeLanguage('zh')" class="w-full text-left px-4 py-2 text-sm hover:bg-medical-50 dark:hover:bg-gray-700 flex items-center gap-2">🇨🇳 Mandarin</button>
+                            </div>
+                        </div>
+
+                        <a href="#feedback" data-i18n="nav-contact" class="text-gray-600 hover:text-medical-600 font-medium dark:text-gray-300 dark:hover:text-medical-400 transition-colors">Kontak</a>
+                    </nav>
+
+                    <div class="h-6 w-px bg-gray-300 dark:bg-gray-700"></div>
+
+                    <button onclick="toggleTheme()" class="p-2 rounded-full text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800">
+                        <svg id="theme-toggle-icon" class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"></svg>
+                    </button>
+                </div>
+
+                <!-- Mobile Toggle Button -->
+                <div class="lg:hidden flex items-center gap-4">
+                    <button onclick="toggleTheme()" class="p-2 text-gray-500 dark:text-gray-400">
+                        <svg id="theme-toggle-icon-mobile" class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"></svg>
+                    </button>
+                    <button onclick="toggleMobileMenu()" class="text-medical-800 dark:text-medical-400 focus:outline-none">
+                        <svg id="hamburger-icon" class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Side Menu -->
+        <div id="mobile-menu" class="fixed inset-0 z-50 lg:hidden pointer-events-none">
+            <div class="absolute inset-0 bg-black/50 backdrop-blur-sm pointer-events-auto" onclick="toggleMobileMenu()"></div>
+            <nav class="absolute right-0 top-0 bottom-0 w-72 bg-white dark:bg-gray-950 p-8 shadow-2xl pointer-events-auto flex flex-col">
+                <button onclick="toggleMobileMenu()" class="self-end mb-8 text-gray-500">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+                <div class="flex flex-col gap-6 text-lg font-semibold">
+                    <a href="#beranda" onclick="toggleMobileMenu()" data-i18n="nav-home">Beranda</a>
+                    <a href="#profil" onclick="toggleMobileMenu()" data-i18n="nav-profile">Profil</a>
+                    <a href="#manfaat" onclick="toggleMobileMenu()" data-i18n="nav-benefits">Manfaat</a>
+                    <a href="#feedback" onclick="toggleMobileMenu()" data-i18n="nav-contact">Kontak</a>
+                    <div class="h-px bg-gray-200 dark:bg-gray-800 my-2"></div>
+                    <p class="text-xs uppercase text-gray-400 tracking-widest font-bold">Language / Bahasa</p>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="changeLanguage('id')" class="text-sm border p-2 rounded-lg flex items-center justify-center gap-2">🇮🇩 ID</button>
+                        <button onclick="changeLanguage('en')" class="text-sm border p-2 rounded-lg flex items-center justify-center gap-2">🇺🇸 EN</button>
+                        <button onclick="changeLanguage('de')" class="text-sm border p-2 rounded-lg flex items-center justify-center gap-2">🇩🇪 DE</button>
+                        <button onclick="changeLanguage('es')" class="text-sm border p-2 rounded-lg flex items-center justify-center gap-2">🇪🇸 ES</button>
+                        <button onclick="changeLanguage('fr')" class="text-sm border p-2 rounded-lg flex items-center justify-center gap-2">🇫🇷 FR</button>
+                        <button onclick="changeLanguage('zh')" class="text-sm border p-2 rounded-lg flex items-center justify-center gap-2">🇨🇳 ZH</button>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" class="flex-grow pt-20">
+        <!-- Hero Section -->
+        <section id="beranda" class="relative bg-[#022c22] dark:bg-gray-950 overflow-hidden min-h-[85vh] flex items-center">
+            <div class="absolute inset-0 hero-mesh">
+                <img src="https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=1920&q=80" alt="Fruit enzyme" class="w-full h-full object-cover opacity-30 mix-blend-overlay">
+                <div class="absolute inset-0 bg-gradient-to-b from-transparent via-[#022c22]/50 to-[#022c22] dark:to-gray-950"></div>
+            </div>
+            
+            <div class="relative container mx-auto px-4 py-20">
+                <div class="max-w-3xl" data-aos="fade-right">
+                    <span class="inline-block px-4 py-1 mb-6 text-xs font-bold tracking-widest text-medical-400 uppercase bg-medical-400/10 rounded-full border border-medical-400/20" data-i18n="hero-tag">Portal Kesehatan Enzim</span>
+                    <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
+                        <span data-i18n="hero-title-prefix">Sehat Alami dengan</span> <br><span class="text-medical-400">Sri Mulyani Budhi</span>
+                    </h1>
+                    <p class="text-xl text-gray-300 mb-10 leading-relaxed max-w-2xl" data-i18n="hero-desc">
+                        Mempelajari kekuatan transformasi buah organik menjadi enzim bioaktif untuk kesehatan tubuh yang menyeluruh.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#profil" class="bg-medical-500 hover:bg-medical-400 text-white px-8 py-4 rounded-xl font-bold shadow-xl transition-all transform hover:-translate-y-1 text-center" data-i18n="hero-btn-1">Tentang Saya</a>
+                        <a href="#manfaat" class="bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/20 px-8 py-4 rounded-xl font-bold transition-all text-center" data-i18n="hero-btn-2">Pelajari Enzim</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profil" class="py-24 bg-white dark:bg-gray-900 overflow-hidden">
+            <div class="container mx-auto px-4">
+                <div class="flex flex-col lg:flex-row items-center gap-16">
+                    <div class="w-full lg:w-1/2 relative" data-aos="fade-right">
+                        <div class="absolute -top-10 -left-10 w-40 h-40 bg-medical-100 dark:bg-medical-900/30 rounded-full blur-3xl opacity-50"></div>
+                        <div class="relative z-10 glass-card p-4 rounded-[3rem] shadow-2xl rotate-3 hover:rotate-0 transition-transform duration-500">
+                            <img src="Pas Foto Mamih (2).jpg" onerror="this.src='https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80'" alt="Sri Mulyani Budhi" class="w-full h-[500px] object-cover rounded-[2.5rem]">
+                        </div>
+                    </div>
+                    <div class="w-full lg:w-1/2" data-aos="fade-left">
+                        <h4 class="text-medical-600 font-bold uppercase tracking-widest mb-4" data-i18n="profile-tag">Pemilik Website</h4>
+                        <h2 class="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-8">Sri Mulyani Budhi</h2>
+                        <p class="text-lg text-gray-600 dark:text-gray-300 mb-8 leading-relaxed italic" data-i18n="profile-quote">
+                            "Kesehatan adalah investasi terbaik. Melalui website ini, saya berbagi pengetahuan tentang manfaat enzim buah untuk membantu sesama mendapatkan kualitas hidup yang lebih baik secara alami."
+                        </p>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-10">
+                            <div class="flex items-center gap-4 group">
+                                <div class="w-12 h-12 bg-medical-50 dark:bg-gray-800 rounded-xl flex items-center justify-center text-medical-600 group-hover:bg-medical-600 group-hover:text-white transition-all">📧</div>
+                                <div>
+                                    <p class="text-xs text-gray-400 font-bold uppercase">Email</p>
+                                    <p class="font-medium">xhiangmei@gmail.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4 group">
+                                <div class="w-12 h-12 flex-shrink-0 bg-medical-50 dark:bg-gray-800 rounded-xl flex items-center justify-center text-medical-600 group-hover:bg-medical-600 group-hover:text-white transition-all">📍</div>
+                                <div>
+                                    <p class="text-xs text-gray-400 font-bold uppercase" data-i18n="address-label">Alamat</p>
+                                    <p class="font-medium text-sm leading-tight">Jalan Cenderawasih 1 Blok G no 2, Karawang Barat, 41312</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <a href="#feedback" class="inline-flex items-center gap-2 text-medical-600 dark:text-medical-400 font-bold hover:gap-4 transition-all group">
+                            <span data-i18n="profile-link">Hubungi Saya</span> 
+                            <span>&rarr;</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Manfaat Grid -->
+        <section id="manfaat" class="py-24 bg-medical-50 dark:bg-gray-950">
+            <div class="container mx-auto px-4">
+                <div class="text-center max-w-3xl mx-auto mb-20" data-aos="fade-up">
+                    <h2 class="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6" data-i18n="benefits-title">Manfaat Enzim Buah</h2>
+                    <div class="w-20 h-1.5 bg-medical-500 mx-auto rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Detox -->
+                    <div class="benefit-card glass-card p-10 rounded-[2.5rem] shadow-xl hover:-translate-y-4 transition-all duration-500" data-aos="fade-up" data-aos-delay="100">
+                        <div class="benefit-icon w-16 h-16 bg-medical-100 dark:bg-medical-900/30 text-medical-600 rounded-2xl flex items-center justify-center mb-8">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4" data-i18n="benefit-1-title">Detoksifikasi</h3>
+                        <p class="text-gray-600 dark:text-gray-300" data-i18n="benefit-1-desc">Proses pembersihan racun dalam tubuh secara alami melalui bantuan enzim bioaktif.</p>
+                    </div>
+                    <!-- Vitality -->
+                    <div class="benefit-card glass-card p-10 rounded-[2.5rem] shadow-xl hover:-translate-y-4 transition-all duration-500" data-aos="fade-up" data-aos-delay="200">
+                        <div class="benefit-icon w-16 h-16 bg-medical-100 dark:bg-medical-900/30 text-medical-600 rounded-2xl flex items-center justify-center mb-8">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4" data-i18n="benefit-2-title">Vitalitas</h3>
+                        <p class="text-gray-600 dark:text-gray-300" data-i18n="benefit-2-desc">Meningkatkan metabolisme untuk ketersediaan energi yang lebih stabil sepanjang hari.</p>
+                    </div>
+                    <!-- Immune -->
+                    <div class="benefit-card glass-card p-10 rounded-[2.5rem] shadow-xl hover:-translate-y-4 transition-all duration-500" data-aos="fade-up" data-aos-delay="300">
+                        <div class="benefit-icon w-16 h-16 bg-medical-100 dark:bg-medical-900/30 text-medical-600 rounded-2xl flex items-center justify-center mb-8">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4" data-i18n="benefit-3-title">Proteksi Imun</h3>
+                        <p class="text-gray-600 dark:text-gray-300" data-i18n="benefit-3-desc">Memperkuat pertahanan usus sebagai pusat sistem kekebalan tubuh manusia.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feedback Form -->
+        <section id="feedback" class="py-24 bg-white dark:bg-gray-900">
+            <div class="container mx-auto px-4">
+                <div class="max-w-5xl mx-auto glass-card rounded-[3rem] shadow-2xl overflow-hidden" data-aos="zoom-in">
+                    <div class="grid grid-cols-1 lg:grid-cols-2">
+                        <div class="p-10 md:p-16 bg-medical-700 text-white relative">
+                            <h2 class="text-3xl font-bold mb-6" data-i18n="form-title">Hubungi Saya</h2>
+                            <p class="text-medical-100 mb-10" data-i18n="form-desc">Kirimkan pertanyaan atau pengalaman Anda menggunakan enzim buah melalui formulir ini.</p>
+                            <div class="space-y-6">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center">📧</div>
+                                    <p>xhiangmei@gmail.com</p>
+                                </div>
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 flex-shrink-0 rounded-lg bg-white/10 flex items-center justify-center">📍</div>
+                                    <p class="text-sm">Jalan Cenderawasih 1 Blok G no 2, Karawang Barat, 41312</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-10 md:p-16">
+                            <form action="https://formspree.io/f/xhiangmei@gmail.com" method="POST" class="space-y-6">
+                                <input type="text" name="name" required class="w-full px-5 py-4 rounded-xl border dark:border-gray-700 bg-gray-50/50 dark:bg-gray-800/50 outline-none" placeholder="Nama Anda" data-placeholder="ph-name">
+                                <input type="email" name="email" required class="w-full px-5 py-4 rounded-xl border dark:border-gray-700 bg-gray-50/50 dark:bg-gray-800/50 outline-none" placeholder="Email Anda" data-placeholder="ph-email">
+                                <textarea name="message" rows="4" required class="w-full px-5 py-4 rounded-xl border dark:border-gray-700 bg-gray-50/50 dark:bg-gray-800/50 outline-none" placeholder="Pesan Anda" data-placeholder="ph-message"></textarea>
+                                <button type="submit" class="w-full bg-medical-600 hover:bg-medical-700 text-white font-bold py-4 rounded-xl shadow-lg transition-all" data-i18n="form-btn">Kirim Sekarang</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-950 text-gray-400 py-16 border-t border-gray-900">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
+                <div>
+                    <h3 class="text-white font-bold text-xl mb-6">Fruit Enzyme</h3>
+                    <p class="text-sm leading-relaxed mb-4" data-i18n="footer-tagline">Portal informasi kesehatan oleh Sri Mulyani Budhi untuk edukasi fermentasi alami.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6" data-i18n="nav-name">Navigasi</h4>
+                    <div class="flex flex-col gap-3 text-sm">
+                        <a href="#beranda" class="hover:text-medical-400" data-i18n="nav-home">Beranda</a>
+                        <a href="#profil" class="hover:text-medical-400" data-i18n="nav-profile">Profil</a>
+                        <a href="#manfaat" class="hover:text-medical-400" data-i18n="nav-benefits">Manfaat</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6" data-i18n="footer-address-title">Lokasi Kantor</h4>
+                    <p class="text-sm leading-relaxed">
+                        Jalan Cenderawasih 1 Blok G no 2,<br>
+                        Karawang Barat, 41312,<br>
+                        Indonesia.
+                    </p>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-gray-900 text-center text-[10px] uppercase font-bold tracking-widest">
+                &copy; 2026 Sri Mulyani Budhi. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        AOS.init({ once: true });
+
+        // Translations Object
+        const translations = {
+            id: {
+                "nav-home": "Beranda", "nav-profile": "Profil", "nav-benefits": "Manfaat", "nav-contact": "Kontak", "nav-name": "Navigasi",
+                "hero-tag": "Portal Kesehatan Enzim", "hero-title-prefix": "Sehat Alami dengan", "hero-desc": "Mempelajari kekuatan transformasi buah organik menjadi enzim bioaktif untuk kesehatan tubuh yang menyeluruh.", "hero-btn-1": "Tentang Saya", "hero-btn-2": "Pelajari Enzim",
+                "profile-tag": "Pemilik Website", "profile-quote": "\"Kesehatan adalah investasi terbaik. Melalui website ini, saya berbagi pengetahuan tentang manfaat enzim buah untuk membantu sesama mendapatkan kualitas hidup yang lebih baik secara alami.\"", "profile-link": "Hubungi Saya", "address-label": "Alamat",
+                "benefits-title": "Manfaat Enzim Buah", "benefit-1-title": "Detoksifikasi", "benefit-1-desc": "Proses pembersihan racun dalam tubuh secara alami melalui bantuan enzim bioaktif.", "benefit-2-title": "Vitalitas", "benefit-2-desc": "Meningkatkan metabolisme untuk ketersediaan energi yang lebih stabil sepanjang hari.", "benefit-3-title": "Proteksi Imun", "benefit-3-desc": "Memperkuat pertahanan usus sebagai pusat sistem kekebalan tubuh manusia.",
+                "form-title": "Hubungi Saya", "form-desc": "Kirimkan pertanyaan atau pengalaman Anda menggunakan enzim buah melalui formulir ini.", "form-btn": "Kirim Sekarang",
+                "ph-name": "Nama Anda", "ph-email": "Email Anda", "ph-message": "Pesan Anda",
+                "footer-tagline": "Portal informasi kesehatan oleh Sri Mulyani Budhi untuk edukasi fermentasi alami.", "footer-address-title": "Lokasi Kantor"
+            },
+            en: {
+                "nav-home": "Home", "nav-profile": "Profile", "nav-benefits": "Benefits", "nav-contact": "Contact", "nav-name": "Navigation",
+                "hero-tag": "Enzyme Health Portal", "hero-title-prefix": "Natural Health with", "hero-desc": "Learning the power of organic fruit transformation into bioactive enzymes for comprehensive body health.", "hero-btn-1": "About Me", "hero-btn-2": "Learn Enzymes",
+                "profile-tag": "Website Owner", "profile-quote": "\"Health is the best investment. Through this website, I share knowledge about the benefits of fruit enzymes to help others achieve a better natural quality of life.\"", "profile-link": "Contact Me", "address-label": "Address",
+                "benefits-title": "Fruit Enzyme Benefits", "benefit-1-title": "Detoxification", "benefit-1-desc": "Natural toxin cleansing process within the body through bioactive enzymes.", "benefit-2-title": "Vitality", "benefit-2-desc": "Boosting metabolism for more stable energy availability throughout the day.", "benefit-3-title": "Immune Protection", "benefit-3-desc": "Strengthening gut defense as the center of the human immune system.",
+                "form-title": "Contact Me", "form-desc": "Send your questions or experiences using fruit enzymes through this form.", "form-btn": "Send Now",
+                "ph-name": "Your Name", "ph-email": "Your Email", "ph-message": "Your Message",
+                "footer-tagline": "Health information portal by Sri Mulyani Budhi for natural fermentation education.", "footer-address-title": "Office Location"
+            },
+            de: {
+                "nav-home": "Startseite", "nav-profile": "Profil", "nav-benefits": "Vorteile", "nav-contact": "Kontakt", "nav-name": "Navigation",
+                "hero-tag": "Enzym-Gesundheitsportal", "hero-title-prefix": "Natürliche Gesundheit mit", "hero-desc": "Lernen Sie die Kraft der Transformation biologischer Früchte in bioaktive Enzyme für eine umfassende Gesundheit.", "hero-btn-1": "Über Mich", "hero-btn-2": "Enzyme Lernen",
+                "profile-tag": "Website-Besitzer", "profile-quote": "\"Gesundheit ist die beste Investition. Auf dieser Website teile ich Wissen über Fruchtenzyme, um anderen zu helfen.\"", "profile-link": "Kontaktiere Mich", "address-label": "Adresse",
+                "benefits-title": "Vorteile von Fruchtenzymen", "benefit-1-title": "Entgiftung", "benefit-1-desc": "Natürliche Körperreinigung durch bioaktive Enzyme.", "benefit-2-title": "Vitalität", "benefit-2-desc": "Stoffwechselanregung für stabilere Energie den ganzen Tag.", "benefit-3-title": "Immunsystem", "benefit-3-desc": "Stärkung der Darmabwehr als Zentrum des Immunsystems.",
+                "form-title": "Kontaktiere Mich", "form-desc": "Senden Sie Ihre Fragen über dieses Formular.", "form-btn": "Jetzt Senden",
+                "ph-name": "Ihr Name", "ph-email": "Ihre E-Mail", "ph-message": "Ihre Nachricht",
+                "footer-tagline": "Gesundheitsportal von Sri Mulyani Budhi zur Aufklärung über natürliche Fermentation.", "footer-address-title": "Bürostandort"
+            },
+            es: {
+                "nav-home": "Inicio", "nav-profile": "Perfil", "nav-benefits": "Beneficios", "nav-contact": "Contacto", "nav-name": "Navegación",
+                "hero-tag": "Portal de Salud Enzimática", "hero-title-prefix": "Salud Natural con", "hero-desc": "Aprenda el poder de transformar frutas orgánicas en enzimas bioactivas para la salud integral.", "hero-btn-1": "Sobre Mí", "hero-btn-2": "Aprender Enzimas",
+                "profile-tag": "Dueña del Sitio", "profile-quote": "\"La salud es la mejor inversión. Comparto conocimientos sobre enzimas para ayudar a otros.\"", "profile-link": "Contáctame", "address-label": "Dirección",
+                "benefits-title": "Beneficios de las Enzimas", "benefit-1-title": "Desintoxicación", "benefit-1-desc": "Proceso natural de limpieza de toxinas mediante enzimas bioactivas.", "benefit-2-title": "Vitalidad", "benefit-2-desc": "Aumenta el metabolismo para una energía estable todo el día.", "benefit-3-title": "Protección Inmune", "benefit-3-desc": "Fortalecimiento de las defensas intestinales.",
+                "form-title": "Contáctame", "form-desc": "Envía tus preguntas a través de este formulario.", "form-btn": "Enviar Ahora",
+                "ph-name": "Tu Nombre", "ph-email": "Tu Email", "ph-message": "Tu Mensaje",
+                "footer-tagline": "Portal de salud por Sri Mulyani Budhi para la educación en fermentación natural.", "footer-address-title": "Ubicación"
+            },
+            fr: {
+                "nav-home": "Accueil", "nav-profile": "Profil", "nav-benefits": "Avantages", "nav-contact": "Contact", "nav-name": "Navigation",
+                "hero-tag": "Portail Santé Enzyme", "hero-title-prefix": "Santé Naturelle avec", "hero-desc": "Découvrez le pouvoir des enzymes bioactives pour une santé corporelle complète.", "hero-btn-1": "À Propos", "hero-btn-2": "Apprendre",
+                "profile-tag": "Propriétaire", "profile-quote": "\"La santé est le meilleur investissement. Je partage mes connaissances pour aider les autres.\"", "profile-link": "Contactez-moi", "address-label": "Adresse",
+                "benefits-title": "Avantages des Enzymes", "benefit-1-title": "Détoxification", "benefit-1-desc": "Nettoyage naturel des toxines grâce aux enzymes bioactives.", "benefit-2-title": "Vitalité", "benefit-2-desc": "Métabolisme boosté pour une énergie stable toute la journée.", "benefit-3-title": "Protection Immunitaire", "benefit-3-desc": "Renforcement des défenses intestinales.",
+                "form-title": "Contactez-moi", "form-desc": "Envoyez vos questions via ce formulaire.", "form-btn": "Envoyer",
+                "ph-name": "Votre Nom", "ph-email": "Votre Email", "ph-message": "Votre Message",
+                "footer-tagline": "Portail santé par Sri Mulyani Budhi pour l'éducation sur la fermentation.", "footer-address-title": "Localisation"
+            },
+            zh: {
+                "nav-home": "首页", "nav-profile": "个人简介", "nav-benefits": "益处", "nav-contact": "联系", "nav-name": "导航",
+                "hero-tag": "酵素健康门户", "hero-title-prefix": "自然健康与", "hero-desc": "了解有机水果转化为生物活性酵素的力量，实现全面身体健康。", "hero-btn-1": "关于我", "hero-btn-2": "学习酵素知识",
+                "profile-tag": "网站拥有者", "profile-quote": "“健康是最好的投资。我分享关于水果酵素的知识，帮助他人获得更好的生活质量。”", "profile-link": "联系我", "address-label": "地址",
+                "benefits-title": "水果酵素的益处", "benefit-1-title": "排毒", "benefit-1-desc": "通过生物活性酵素自然清除体内毒素的过程。", "benefit-2-title": "活力", "benefit-2-desc": "促进新陈代谢，全天提供稳定的能量。", "benefit-3-title": "免疫保护", "benefit-3-desc": "加强作为人体免疫中心肠道的防御功能。",
+                "form-title": "联系我", "form-desc": "如有疑问，请通过此表单发送。", "form-btn": "立即发送",
+                "ph-name": "您的姓名", "ph-email": "您的邮箱", "ph-message": "您的留言",
+                "footer-tagline": "Sri Mulyani Budhi 提供的健康信息门户，用于自然发酵教育。", "footer-address-title": "办公地址"
+            }
+        };
+
+        const langData = {
+            id: { flag: "🇮🇩", name: "ID" },
+            en: { flag: "🇺🇸", name: "EN" },
+            de: { flag: "🇩🇪", name: "DE" },
+            es: { flag: "🇪🇸", name: "ES" },
+            fr: { flag: "🇫🇷", name: "FR" },
+            zh: { flag: "🇨🇳", name: "ZH" }
+        };
+
+        // Current language state
+        let currentLang = localStorage.getItem('siteLanguage') || 'id';
+
+        function changeLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('siteLanguage', lang);
+            updateContent();
+            
+            // Update UI Icons
+            document.getElementById('current-flag').innerText = langData[lang].flag;
+            document.getElementById('current-lang-name').innerText = langData[lang].name;
+            
+            // Close mobile menu if open
+            const menu = document.getElementById('mobile-menu');
+            if (menu.classList.contains('active')) toggleMobileMenu();
+        }
+
+        function updateContent() {
+            const t = translations[currentLang];
+            
+            // Update Text Elements
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (t[key]) el.innerHTML = t[key];
+            });
+
+            // Update Placeholders
+            document.querySelectorAll('[data-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-placeholder');
+                if (t[key]) el.setAttribute('placeholder', t[key]);
+            });
+            
+            // Update HTML lang attribute
+            document.documentElement.lang = currentLang;
+        }
+
+        // Theme Logic
+        function updateThemeIcons() {
+            const isDark = document.documentElement.classList.contains('dark');
+            const icons = [document.getElementById('theme-toggle-icon'), document.getElementById('theme-toggle-icon-mobile')];
+            const sunSvg = '<path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 100 2h1z" />';
+            const moonSvg = '<path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />';
+            icons.forEach(icon => { if(icon) icon.innerHTML = isDark ? sunSvg : moonSvg; });
+        }
+
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            updateThemeIcons();
+        }
+
+        // Mobile Menu Logic
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('active');
+            menu.classList.toggle('pointer-events-none');
+        }
+
+        window.onload = () => {
+            updateThemeIcons();
+            changeLanguage(currentLang);
+        };
+    </script>
+</body>
+</html>
